@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F5F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EDF1EE;
+  --ink-primary: #10211B;
+  --ink-muted: #52665E;
+  --accent-primary: #0E5A42;
+  --accent-primary-soft: #E3EFEA;
+  --accent-amber: #B46918;
+  --accent-amber-soft: #FAF0E2;
+  --accent-crimson: #A82E2E;
+  --accent-crimson-soft: #F9E8E8;
+  --border-hairline: #D8E0DC;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--accent-primary);
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.ledger-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Range inputs styled cleanly for Swiss ledger aesthetic */
+input[type="range"].ledger-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--border-hairline);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+input[type="range"].ledger-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--accent-primary);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].ledger-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].ledger-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
